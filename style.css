@@ -1,0 +1,21 @@
+/*
+Theme Name: Trimurti Pawan Pratishthan
+Theme URI: https://trimurtieducation.com
+Author: Trimurti Web Team
+Author URI: https://trimurtieducation.com
+Description: Native WordPress theme for Trimurti Pawan Pratishthan — a residential education institution combining academics, military-style discipline, sports and holistic development. Converted from the original React/TypeScript/Tailwind design with all UI, layout, typography, colors, imagery, responsiveness and interactions preserved. Homepage content, facilities, testimonials, gallery, FAQ and blog are all editable from the WordPress admin.
+Version: 1.0.0
+Requires at least: 6.0
+Requires PHP: 7.4
+Tested up to: 6.6
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: trimurti
+Tags: education, one-page, custom-post-types, translation-ready, threaded-comments
+
+This is the required WordPress stylesheet header block. All actual styling
+for this theme is compiled into assets/css/style.css and enqueued via
+functions.php (wp_enqueue_style). This file intentionally contains no
+additional rules so that the header comment above remains easy for
+WordPress to parse in Appearance > Themes.
+*/

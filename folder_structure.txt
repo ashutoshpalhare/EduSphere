@@ -1,0 +1,50 @@
+Folder PATH listing
+Volume serial number is 6046-5627
+D:.
+|   404.php
+|   archive.php
+|   comments.php
+|   folder_structure.txt
+|   footer.php
+|   front-page.php
+|   functions.php
+|   header.php
+|   index.php
+|   page.php
+|   README.md
+|   searchform.php
+|   single.php
+|   style.css
+|   
++---assets
+|   +---css
+|   |       style.css
+|   |       
+|   \---js
+|           admin-media.js
+|           main.js
+|           
++---inc
+|       cpt.php
+|       customizer.php
+|       meta-boxes.php
+|       template-tags.php
+|       theme-options.php
+|       
+\---template-parts
+    \---front-page
+            academic-journey.php
+            admissions-cta.php
+            blog.php
+            facilities.php
+            faq.php
+            founder.php
+            gallery.php
+            hero.php
+            introduction.php
+            military-training.php
+            sports.php
+            stats.php
+            testimonials.php
+            why-trimurti.php
+            

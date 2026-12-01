@@ -34,14 +34,25 @@ $faqs = $faq_query->posts;
 					<div class="faq-accordion">
 						<?php foreach ( $faqs as $i => $faq ) : ?>
 							<div class="reveal faq-item <?php echo 0 === $i ? 'is-open' : ''; ?>" style="transition-delay: <?php echo esc_attr( $i * 50 ); ?>ms;">
-								<button type="button" class="faq-question" aria-expanded="<?php echo 0 === $i ? 'true' : 'false'; ?>">
+								<button
+									type="button"
+									class="faq-question"
+									id="trimurti-faq-question-<?php echo esc_attr( $faq->ID ); ?>"
+									aria-expanded="<?php echo 0 === $i ? 'true' : 'false'; ?>"
+									aria-controls="trimurti-faq-answer-<?php echo esc_attr( $faq->ID ); ?>"
+								>
 									<span class="faq-question__text"><?php echo esc_html( get_the_title( $faq ) ); ?></span>
 									<span class="faq-question__icon">
 										<span class="icon-plus"><?php trimurti_icon( 'plus' ); ?></span>
 										<span class="icon-minus"><?php trimurti_icon( 'minus' ); ?></span>
 									</span>
 								</button>
-								<div class="faq-answer">
+								<div
+									class="faq-answer"
+									id="trimurti-faq-answer-<?php echo esc_attr( $faq->ID ); ?>"
+									role="region"
+									aria-labelledby="trimurti-faq-question-<?php echo esc_attr( $faq->ID ); ?>"
+								>
 									<p><?php echo wp_kses_post( $faq->post_content ); ?></p>
 								</div>
 							</div>

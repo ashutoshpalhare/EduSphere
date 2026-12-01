@@ -232,16 +232,29 @@
     var prevBtn = lightbox.querySelector('.lightbox__prev');
     var nextBtn = lightbox.querySelector('.lightbox__next');
 
+    // A facility can legitimately have no featured image. Do not let one
+    // empty tile throw here and prevent the rest of the page interactions
+    // (including the gallery lightbox) from initializing.
     var items = [];
     triggers.forEach(function (trigger) {
+      var image = trigger.querySelector('img');
+      var src = trigger.getAttribute('data-full') || (image ? image.getAttribute('src') : '');
+
+      // Only image-bearing tiles can be opened in an image lightbox.
+      if (!src) return;
+
       items.push({
-        src: trigger.getAttribute('data-full') || trigger.querySelector('img').getAttribute('src'),
-        alt: trigger.getAttribute('data-alt') || '',
+        trigger: trigger,
+        src: src,
+        alt: trigger.getAttribute('data-alt') || (image ? image.getAttribute('alt') : ''),
         category: trigger.getAttribute('data-category') || '',
         caption: trigger.getAttribute('data-caption') || '',
         description: trigger.getAttribute('data-description') || ''
       });
     });
+
+    // No usable images: leave the lightbox inactive without throwing.
+    if (!items.length) return;
 
     var current = 0;
 
@@ -268,8 +281,8 @@
       document.body.style.overflow = '';
     }
 
-    triggers.forEach(function (trigger, i) {
-      trigger.addEventListener('click', function (e) {
+    items.forEach(function (item, i) {
+      item.trigger.addEventListener('click', function (e) {
         e.preventDefault();
         open(i);
       });

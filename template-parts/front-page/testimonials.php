@@ -42,13 +42,13 @@ $testimonials = $testimonials_query->posts;
 						}
 						?>
 						<div
-										class="testimonial-slide"
-										role="group"
-										aria-roledescription="<?php esc_attr_e( 'slide', 'trimurti' ); ?>"
-										aria-label="<?php echo esc_attr( sprintf( __( 'Testimonial %1$d of %2$d', 'trimurti' ), $i + 1, count( $testimonials ) ) ); ?>"
-										aria-hidden="<?php echo 0 === $i ? 'false' : 'true'; ?>"
-										<?php echo 0 === $i ? '' : 'style="display:none;"'; ?>
-									>
+							class="testimonial-slide"
+							role="group"
+							aria-roledescription="<?php esc_attr_e( 'slide', 'trimurti' ); ?>"
+							aria-label="<?php echo esc_attr( sprintf( __( 'Testimonial %1$d of %2$d', 'trimurti' ), $i + 1, count( $testimonials ) ) ); ?>"
+							aria-hidden="<?php echo 0 === $i ? 'false' : 'true'; ?>"
+							<?php echo 0 === $i ? '' : 'style="display:none;"'; ?>
+						>
 							<div class="testimonial-stars">
 								<?php for ( $s = 0; $s < 5; $s++ ) : ?>
 									<span class="<?php echo $s < $rating ? 'is-filled' : 'is-empty'; ?>"><?php trimurti_icon( 'star' ); ?></span>

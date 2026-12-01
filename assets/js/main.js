@@ -348,11 +348,19 @@
         items.forEach(function (other) {
           other.classList.remove('is-open');
           var q = other.querySelector('.faq-question');
-          if (q) q.setAttribute('aria-expanded', 'false');
+          if (q) {
+            q.setAttribute('aria-expanded', 'false');
+            var panelId = q.getAttribute('aria-controls');
+            var panel = panelId ? document.getElementById(panelId) : null;
+            if (panel) panel.setAttribute('aria-hidden', 'true');
+          }
         });
         if (!isOpen) {
           item.classList.add('is-open');
           question.setAttribute('aria-expanded', 'true');
+          var panelId = question.getAttribute('aria-controls');
+          var panel = panelId ? document.getElementById(panelId) : null;
+          if (panel) panel.setAttribute('aria-hidden', 'false');
         }
       });
       // First item open by default, matching the original design.

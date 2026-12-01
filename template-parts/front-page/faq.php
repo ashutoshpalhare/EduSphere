@@ -52,6 +52,7 @@ $faqs = $faq_query->posts;
 									id="trimurti-faq-answer-<?php echo esc_attr( $faq->ID ); ?>"
 									role="region"
 									aria-labelledby="trimurti-faq-question-<?php echo esc_attr( $faq->ID ); ?>"
+									aria-hidden="<?php echo 0 === $i ? 'false' : 'true'; ?>"
 								>
 									<p><?php echo wp_kses_post( $faq->post_content ); ?></p>
 								</div>

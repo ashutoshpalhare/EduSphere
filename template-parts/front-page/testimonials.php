@@ -26,7 +26,7 @@ $testimonials = $testimonials_query->posts;
 		</div>
 
 		<?php if ( $testimonials ) : ?>
-			<div class="reveal testimonials-wrap" style="transition-delay:100ms;">
+			<div class="reveal testimonials-wrap" style="transition-delay:100ms;" role="region" aria-roledescription="<?php esc_attr_e( 'carousel', 'trimurti' ); ?>" aria-label="<?php esc_attr_e( 'Testimonials', 'trimurti' ); ?>">
 
 				<div class="testimonial-card">
 					<div class="testimonial-card__quote-icon"><?php trimurti_icon( 'quote' ); ?></div>
@@ -41,7 +41,14 @@ $testimonials = $testimonials_query->posts;
 							$rating = 5;
 						}
 						?>
-						<div class="testimonial-slide" <?php echo 0 === $i ? '' : 'style="display:none;"'; ?>>
+						<div
+							class="testimonial-slide"
+							role="group"
+							aria-roledescription="<?php esc_attr_e( 'slide', 'trimurti' ); ?>"
+							aria-label="<?php echo esc_attr( sprintf( __( 'Testimonial %1$d of %2$d', 'trimurti' ), $i + 1, count( $testimonials ) ) ); ?>"
+							aria-hidden="<?php echo 0 === $i ? 'false' : 'true'; ?>"
+							<?php echo 0 === $i ? '' : 'style="display:none;"'; ?>
+						>
 							<div class="testimonial-stars">
 								<?php for ( $s = 0; $s < 5; $s++ ) : ?>
 									<span class="<?php echo $s < $rating ? 'is-filled' : 'is-empty'; ?>"><?php trimurti_icon( 'star' ); ?></span>

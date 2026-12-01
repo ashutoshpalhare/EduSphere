@@ -16,15 +16,25 @@
   var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   document.addEventListener('DOMContentLoaded', function () {
-    initHeader();
-    initMobileMenu();
-    initSmoothScroll();
-    initReveal();
-    initCountUp();
-    initTestimonials();
-    initLightbox('facilities-lightbox', '.facility-tile');
-    initLightbox('gallery-lightbox', '.gallery-tile');
-    initFaq();
+    // Keep each feature isolated: a defect in one initializer must not
+    // prevent unrelated page interactions from being registered.
+    [
+      initHeader,
+      initMobileMenu,
+      initSmoothScroll,
+      initReveal,
+      initCountUp,
+      initTestimonials,
+      function () { initLightbox('facilities-lightbox', '.facility-tile'); },
+      function () { initLightbox('gallery-lightbox', '.gallery-tile'); },
+      initFaq
+    ].forEach(function (initialize) {
+      try {
+        initialize();
+      } catch (error) {
+        console.error('[Trimurti] Interaction initialization failed:', error);
+      }
+    });
   });
 
   /* ---------------- Header scroll state ---------------- */
@@ -177,11 +187,19 @@
 
     function render() {
       slides.forEach(function (slide, i) {
-        slide.style.display = i === active ? '' : 'none';
+        var isActive = i === active;
+        slide.style.display = isActive ? '' : 'none';
+        slide.setAttribute('aria-hidden', isActive ? 'false' : 'true');
       });
       if (dotsWrap) {
         dotsWrap.querySelectorAll('.testimonial-dot').forEach(function (dot, i) {
-          dot.classList.toggle('is-active', i === active);
+          var isActive = i === active;
+          dot.classList.toggle('is-active', isActive);
+          if (isActive) {
+            dot.setAttribute('aria-current', 'true');
+          } else {
+            dot.removeAttribute('aria-current');
+          }
         });
       }
     }
@@ -211,9 +229,23 @@
       }, 7000);
     }
 
-    section.addEventListener('mouseenter', function () { paused = true; });
-    section.addEventListener('mouseleave', function () { paused = false; });
+    function updatePausedState() {
+      paused = section.matches(':hover') ||
+        section.contains(document.activeElement) ||
+        document.hidden;
+    }
 
+    section.addEventListener('mouseenter', updatePausedState);
+    section.addEventListener('mouseleave', updatePausedState);
+    section.addEventListener('focusin', updatePausedState);
+    section.addEventListener('focusout', function (event) {
+      if (!event.relatedTarget || !section.contains(event.relatedTarget)) {
+        updatePausedState();
+      }
+    });
+    document.addEventListener('visibilitychange', updatePausedState);
+
+    updatePausedState();
     render();
     startAutoplay();
   }
@@ -316,11 +348,19 @@
         items.forEach(function (other) {
           other.classList.remove('is-open');
           var q = other.querySelector('.faq-question');
-          if (q) q.setAttribute('aria-expanded', 'false');
+          if (q) {
+            q.setAttribute('aria-expanded', 'false');
+            var panelId = q.getAttribute('aria-controls');
+            var panel = panelId ? document.getElementById(panelId) : null;
+            if (panel) panel.setAttribute('aria-hidden', 'true');
+          }
         });
         if (!isOpen) {
           item.classList.add('is-open');
           question.setAttribute('aria-expanded', 'true');
+          var panelId = question.getAttribute('aria-controls');
+          var panel = panelId ? document.getElementById(panelId) : null;
+          if (panel) panel.setAttribute('aria-hidden', 'false');
         }
       });
       // First item open by default, matching the original design.

@@ -59,7 +59,7 @@ $testimonials = $testimonials_query->posts;
 							</blockquote>
 							<div class="testimonial-person">
 								<?php if ( $photo ) : ?>
-									<img class="testimonial-avatar" src="<?php echo esc_url( $photo[0] ); ?>" alt="<?php echo esc_attr( $alt ? $alt : get_the_title( $testimonial ) ); ?>" loading="lazy" />
+									<?php echo wp_get_attachment_image( $photo_id, 'trimurti-avatar', false, array( 'class' => 'testimonial-avatar', 'alt' => $alt ? $alt : get_the_title( $testimonial ), 'loading' => 'lazy' ) ); ?>
 								<?php endif; ?>
 								<div>
 									<p class="testimonial-name"><?php echo esc_html( get_the_title( $testimonial ) ); ?></p>

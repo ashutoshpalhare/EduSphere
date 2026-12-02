@@ -95,6 +95,29 @@ function trimurti_primary_nav( $menu_class ) {
 }
 
 /**
+ * Make fragment-only primary menu links work from inner pages.
+ *
+ * @param array    $atts Menu link attributes.
+ * @param WP_Post  $item Menu item.
+ * @param stdClass $args Menu arguments.
+ * @return array
+ */
+function trimurti_primary_menu_anchor_links( $atts, $item, $args ) {
+	if (
+		! is_front_page()
+		&& isset( $args->theme_location )
+		&& 'primary' === $args->theme_location
+		&& ! empty( $atts['href'] )
+		&& 0 === strpos( $atts['href'], '#' )
+	) {
+		$atts['href'] = home_url( '/' ) . $atts['href'];
+	}
+
+	return $atts;
+}
+add_filter( 'nav_menu_link_attributes', 'trimurti_primary_menu_anchor_links', 10, 3 );
+
+/**
  * Resolve the configured WordPress posts page, preserving the site's
  * existing /blogs/ route when no Posts page has been assigned.
  *

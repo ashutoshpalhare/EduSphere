@@ -85,7 +85,7 @@ foreach ( $gallery_query->posts as $item ) {
 							data-caption="<?php echo esc_attr( $tile['caption'] ); ?>"
 							aria-label="<?php echo esc_attr( sprintf( __( 'Open %s in lightbox', 'trimurti' ), $tile['caption'] ) ); ?>"
 						>
-							<img src="<?php echo esc_url( $img[0] ); ?>" alt="<?php echo esc_attr( $alt ? $alt : $tile['caption'] ); ?>" loading="lazy" />
+							<?php echo wp_get_attachment_image( $image_id, $size, false, array( 'alt' => $alt ? $alt : $tile['caption'], 'loading' => 'lazy' ) ); ?>
 							<div class="gallery-tile__overlay"></div>
 							<div class="gallery-tile__zoom"><?php trimurti_icon( 'zoom-in' ); ?></div>
 							<div class="gallery-tile__content">

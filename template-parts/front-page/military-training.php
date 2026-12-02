@@ -9,7 +9,11 @@ $values      = trimurti_home( 'military.values', array() );
 ?>
 <section id="military-training" class="military-section">
 	<div class="military-bg">
-		<img src="<?php echo esc_url( $military_bg['url'] ); ?>" alt="<?php echo esc_attr( $military_bg['alt'] ); ?>" loading="lazy" />
+		<?php if ( ! empty( $military_bg['id'] ) ) : ?>
+			<?php echo wp_get_attachment_image( $military_bg['id'], 'trimurti-hero', false, array( 'alt' => $military_bg['alt'], 'loading' => 'lazy', 'sizes' => '100vw' ) ); ?>
+		<?php else : ?>
+			<img src="<?php echo esc_url( $military_bg['url'] ); ?>" alt="<?php echo esc_attr( $military_bg['alt'] ); ?>" loading="lazy" />
+		<?php endif; ?>
 		<div class="military-bg__overlay"></div>
 	</div>
 

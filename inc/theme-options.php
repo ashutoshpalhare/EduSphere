@@ -195,16 +195,17 @@ function trimurti_home_image( $section, $size = 'large' ) {
 	$fallback = trimurti_home( $section . '.image_default' );
 	$alt_fallback = trimurti_home( $section . '.image_alt' );
 
-	if ( $id && 'attachment' === get_post_type( $id ) ) {
+	if ( $id && wp_attachment_is_image( $id ) ) {
 		$src = wp_get_attachment_image_src( $id, $size );
 		$alt = get_post_meta( $id, '_wp_attachment_image_alt', true );
 		return array(
+			'id'  => $id,
 			'url' => $src ? $src[0] : $fallback,
 			'alt' => $alt ? $alt : $alt_fallback,
 		);
 	}
 
-	return array( 'url' => $fallback, 'alt' => $alt_fallback );
+	return array( 'id' => 0, 'url' => $fallback, 'alt' => $alt_fallback );
 }
 
 /**

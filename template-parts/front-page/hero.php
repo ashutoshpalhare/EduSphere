@@ -8,7 +8,11 @@ $hero  = trimurti_home_image( 'hero', 'trimurti-hero' );
 ?>
 <section id="home" class="hero">
 	<div class="hero__bg">
-		<img src="<?php echo esc_url( $hero['url'] ); ?>" alt="<?php echo esc_attr( $hero['alt'] ); ?>" fetchpriority="high" />
+		<?php if ( ! empty( $hero['id'] ) ) : ?>
+			<?php echo wp_get_attachment_image( $hero['id'], 'trimurti-hero', false, array( 'alt' => $hero['alt'], 'fetchpriority' => 'high', 'loading' => false, 'sizes' => '100vw' ) ); ?>
+		<?php else : ?>
+			<img src="<?php echo esc_url( $hero['url'] ); ?>" alt="<?php echo esc_attr( $hero['alt'] ); ?>" fetchpriority="high" />
+		<?php endif; ?>
 		<div class="hero__overlay-1"></div>
 		<div class="hero__overlay-2"></div>
 		<div class="hero__overlay-3"></div>

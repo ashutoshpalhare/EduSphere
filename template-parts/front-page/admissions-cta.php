@@ -8,7 +8,11 @@ $admissions_img = trimurti_home_image( 'admissions', 'trimurti-hero' );
 ?>
 <section id="admissions" class="admissions-section">
 	<div class="admissions-bg">
-		<img src="<?php echo esc_url( $admissions_img['url'] ); ?>" alt="<?php echo esc_attr( $admissions_img['alt'] ); ?>" loading="lazy" />
+		<?php if ( ! empty( $admissions_img['id'] ) ) : ?>
+			<?php echo wp_get_attachment_image( $admissions_img['id'], 'trimurti-hero', false, array( 'alt' => $admissions_img['alt'], 'loading' => 'lazy', 'sizes' => '100vw' ) ); ?>
+		<?php else : ?>
+			<img src="<?php echo esc_url( $admissions_img['url'] ); ?>" alt="<?php echo esc_attr( $admissions_img['alt'] ); ?>" loading="lazy" />
+		<?php endif; ?>
 		<div class="admissions-bg__overlay"></div>
 	</div>
 

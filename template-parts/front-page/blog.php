@@ -46,7 +46,7 @@ $posts = $blog_query->posts;
 						<article class="blog-card">
 							<a href="<?php echo esc_url( get_permalink( $post ) ); ?>" class="blog-card__image-wrap img-zoom">
 								<?php if ( $img ) : ?>
-									<img src="<?php echo esc_url( $img[0] ); ?>" alt="<?php echo esc_attr( $alt ? $alt : get_the_title( $post ) ); ?>" loading="lazy" />
+									<?php echo wp_get_attachment_image( $thumb_id, 'trimurti-blog-card', false, array( 'alt' => $alt ? $alt : get_the_title( $post ), 'loading' => 'lazy' ) ); ?>
 								<?php endif; ?>
 								<span class="blog-card__category"><?php echo esc_html( $cat_name ); ?></span>
 							</a>

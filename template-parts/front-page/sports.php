@@ -12,7 +12,11 @@ $items      = trimurti_home( 'sports.items', array() );
 
 		<div class="reveal">
 			<div class="sports-image-wrap img-zoom">
-				<img src="<?php echo esc_url( $sports_img['url'] ); ?>" alt="<?php echo esc_attr( $sports_img['alt'] ); ?>" loading="lazy" />
+				<?php if ( ! empty( $sports_img['id'] ) ) : ?>
+			<?php echo wp_get_attachment_image( $sports_img['id'], 'trimurti-wide', false, array( 'alt' => $sports_img['alt'], 'loading' => 'lazy', 'sizes' => '(min-width: 1024px) 50vw, 100vw' ) ); ?>
+		<?php else : ?>
+			<img src="<?php echo esc_url( $sports_img['url'] ); ?>" alt="<?php echo esc_attr( $sports_img['alt'] ); ?>" loading="lazy" />
+		<?php endif; ?>
 				<div class="sports-image-wrap__gradient"></div>
 			</div>
 		</div>

@@ -49,7 +49,7 @@
 				</a>
 			</div>
 
-			<button type="button" class="mobile-menu-toggle" aria-label="<?php esc_attr_e( 'Open menu', 'trimurti' ); ?>" aria-expanded="false">
+			<button type="button" class="mobile-menu-toggle" aria-controls="mobile-menu" aria-label="<?php esc_attr_e( 'Open menu', 'trimurti' ); ?>" aria-expanded="false">
 				<?php trimurti_icon( 'menu' ); ?>
 			</button>
 

@@ -104,7 +104,7 @@ function trimurti_customize_register( $wp_customize ) {
 
 	$wp_customize->add_setting( 'trimurti_primary_cta_url', array(
 		'default'           => '#admissions',
-		'sanitize_callback' => 'sanitize_text_field',
+		'sanitize_callback' => 'esc_url_raw',
 	) );
 	$wp_customize->add_control( 'trimurti_primary_cta_url', array(
 		'label'       => __( 'Primary Button Link', 'trimurti' ),
@@ -125,7 +125,7 @@ function trimurti_customize_register( $wp_customize ) {
 
 	$wp_customize->add_setting( 'trimurti_secondary_cta_url', array(
 		'default'           => '#contact',
-		'sanitize_callback' => 'sanitize_text_field',
+		'sanitize_callback' => 'esc_url_raw',
 	) );
 	$wp_customize->add_control( 'trimurti_secondary_cta_url', array(
 		'label'       => __( 'Secondary Button Link', 'trimurti' ),

@@ -13,7 +13,11 @@ $founder_img = trimurti_home_image( 'founder', 'trimurti-portrait' );
 			<div class="founder-frame-tl"></div>
 			<div class="founder-frame-br"></div>
 			<div class="founder-image">
-				<img src="<?php echo esc_url( $founder_img['url'] ); ?>" alt="<?php echo esc_attr( $founder_img['alt'] ); ?>" loading="lazy" />
+				<?php if ( ! empty( $founder_img['id'] ) ) : ?>
+			<?php echo wp_get_attachment_image( $founder_img['id'], 'trimurti-portrait', false, array( 'alt' => $founder_img['alt'], 'loading' => 'lazy', 'sizes' => '(min-width: 1024px) 50vw, 100vw' ) ); ?>
+		<?php else : ?>
+			<img src="<?php echo esc_url( $founder_img['url'] ); ?>" alt="<?php echo esc_attr( $founder_img['alt'] ); ?>" loading="lazy" />
+		<?php endif; ?>
 				<div class="founder-image__gradient"></div>
 			</div>
 			<div class="founder-nameplate">

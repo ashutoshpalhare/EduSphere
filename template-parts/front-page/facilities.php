@@ -63,7 +63,7 @@ $facilities = $facilities_query->posts;
 							aria-label="<?php echo esc_attr( sprintf( __( 'Preview %s', 'trimurti' ), get_the_title( $facility ) ) ); ?>"
 						>
 							<?php if ( $img ) : ?>
-								<img src="<?php echo esc_url( $img[0] ); ?>" alt="<?php echo esc_attr( $alt ? $alt : get_the_title( $facility ) ); ?>" loading="lazy" />
+								<?php echo wp_get_attachment_image( $thumb_id, $size, false, array( 'alt' => $alt ? $alt : get_the_title( $facility ), 'loading' => 'lazy' ) ); ?>
 							<?php endif; ?>
 							<div class="facility-tile__overlay"></div>
 							<?php if ( $icon ) : ?>
@@ -92,7 +92,7 @@ $facilities = $facilities_query->posts;
 	<button type="button" class="lightbox__next" aria-label="<?php esc_attr_e( 'Next image', 'trimurti' ); ?>"><?php trimurti_icon( 'chevron-right' ); ?></button>
 	<div class="lightbox__body">
 		<img class="lightbox__image" src="" alt="" />
-		<div class="lightbox__caption">
+		<div class="lightbox__caption" aria-live="polite" aria-atomic="true">
 			<p class="cat"></p>
 			<h3 class="title"></h3>
 			<p class="desc"></p>

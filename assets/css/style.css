@@ -769,3 +769,33 @@ body.mobile-menu-open { overflow: hidden; }
   width: 100%;
   min-width: 0;
 }
+
+
+/* ---------- Phase 4: visible keyboard focus ---------- */
+.mobile-menu-toggle:focus-visible,
+.mobile-menu__close:focus-visible,
+.mobile-nav a:focus-visible,
+.mobile-menu__ctas a:focus-visible,
+.lightbox button:focus-visible,
+.testimonial-arrow--prev:focus-visible,
+.testimonial-arrow--next:focus-visible,
+.testimonial-dot:focus-visible {
+  outline: 3px solid var(--gold-400);
+  outline-offset: 3px;
+}
+
+.testimonial-autoplay-toggle {
+  border: 1px solid rgba(250,245,236,0.35);
+  border-radius: 0.375rem;
+  padding: 0.45rem 0.75rem;
+  color: var(--ivory-50);
+  background: transparent;
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+.testimonial-autoplay-toggle:hover { border-color: var(--gold-400); color: var(--gold-400); }
+.testimonial-autoplay-toggle:focus-visible {
+  outline: 3px solid var(--gold-400);
+  outline-offset: 3px;
+}

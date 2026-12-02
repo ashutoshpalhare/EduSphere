@@ -37,12 +37,12 @@ get_header();
 					<?php
 					while ( have_posts() ) :
 						the_post();
-						$thumb = has_post_thumbnail() ? get_the_post_thumbnail_url( get_the_ID(), 'trimurti-blog-card' ) : '';
+						$has_thumb = has_post_thumbnail();
 						?>
 						<article class="blog-card">
 							<a href="<?php the_permalink(); ?>" class="blog-card__image-wrap img-zoom">
-								<?php if ( $thumb ) : ?>
-									<img src="<?php echo esc_url( $thumb ); ?>" alt="<?php echo esc_attr( get_the_title() ); ?>" loading="lazy" />
+								<?php if ( $has_thumb ) : ?>
+									<?php the_post_thumbnail( 'trimurti-blog-card', array( 'loading' => 'lazy' ) ); ?>
 								<?php endif; ?>
 							</a>
 							<div class="blog-card__body">

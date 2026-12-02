@@ -61,18 +61,23 @@ function trimurti_scripts() {
 		null
 	);
 
+	$style_path  = TRIMURTI_DIR . '/assets/css/style.css';
+	$script_path = TRIMURTI_DIR . '/assets/js/main.js';
+	$style_ver   = file_exists( $style_path ) ? (string) filemtime( $style_path ) : TRIMURTI_VERSION;
+	$script_ver  = file_exists( $script_path ) ? (string) filemtime( $script_path ) : TRIMURTI_VERSION;
+
 	wp_enqueue_style(
 		'trimurti-style',
 		TRIMURTI_URI . '/assets/css/style.css',
 		array(),
-		TRIMURTI_VERSION
+		$style_ver
 	);
 
 	wp_enqueue_script(
 		'trimurti-main',
 		TRIMURTI_URI . '/assets/js/main.js',
 		array(),
-		TRIMURTI_VERSION,
+		$script_ver,
 		true
 	);
 

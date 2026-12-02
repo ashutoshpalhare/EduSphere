@@ -79,19 +79,38 @@ function trimurti_primary_nav( $menu_class ) {
 	}
 
 	$defaults = array(
-		array( 'Home', '#home' ),
-		array( 'About Us', '#about' ),
-		array( 'Academics', '#academics' ),
-		array( 'Military Training', '#military-training' ),
-		array( 'Facilities', '#facilities' ),
-		array( 'Sports', '#sports' ),
-		array( 'Gallery', '#gallery' ),
-		array( 'Blogs', '#blog' ),
-		array( 'Contact', '#contact' ),
+		array( 'Home', home_url( '/' ) ),
+		array( 'About Us', home_url( '/#about' ) ),
+		array( 'Academics', home_url( '/#academics' ) ),
+		array( 'Military Training', home_url( '/#military-training' ) ),
+		array( 'Facilities', home_url( '/#facilities' ) ),
+		array( 'Sports', home_url( '/#sports' ) ),
+		array( 'Gallery', home_url( '/#gallery' ) ),
+		array( 'Blogs', trimurti_posts_page_url() ),
+		array( 'Contact', home_url( '/#contact' ) ),
 	);
 	foreach ( $defaults as $link ) {
 		printf( '<a href="%s">%s</a>', esc_url( $link[1] ), esc_html( $link[0] ) );
 	}
+}
+
+/**
+ * Resolve the configured WordPress posts page, preserving the site's
+ * existing /blogs/ route when no Posts page has been assigned.
+ *
+ * @return string Posts index URL.
+ */
+function trimurti_posts_page_url() {
+	$posts_page_id = (int) get_option( 'page_for_posts' );
+
+	if ( $posts_page_id ) {
+		$posts_page_url = get_permalink( $posts_page_id );
+		if ( $posts_page_url ) {
+			return $posts_page_url;
+		}
+	}
+
+	return home_url( '/blogs/' );
 }
 
 /**

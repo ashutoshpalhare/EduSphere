@@ -227,6 +227,7 @@
     var timer = null;
     var paused = false;
     var userPaused = false;
+    var userResumed = false;
     var autoplayToggle = section.querySelector('.testimonial-autoplay-toggle');
     var announcement = section.querySelector('.testimonial-announcement');
 
@@ -285,15 +286,17 @@
 
     function updatePausedState() {
       paused = section.matches(':hover') ||
-        section.contains(document.activeElement) ||
+        (section.contains(document.activeElement) && !userResumed) ||
         document.hidden;
     }
 
     if (autoplayToggle) {
       autoplayToggle.addEventListener('click', function () {
         userPaused = !userPaused;
+        userResumed = !userPaused;
         autoplayToggle.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
         autoplayToggle.textContent = userPaused ? 'Resume autoplay' : 'Pause autoplay';
+        updatePausedState();
       });
     }
 
@@ -302,6 +305,7 @@
     section.addEventListener('focusin', updatePausedState);
     section.addEventListener('focusout', function (event) {
       if (!event.relatedTarget || !section.contains(event.relatedTarget)) {
+        userResumed = false;
         updatePausedState();
       }
     });

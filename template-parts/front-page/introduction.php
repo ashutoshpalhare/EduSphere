@@ -14,7 +14,11 @@ $highlights = trimurti_home( 'intro.highlights', array() );
 			<div class="reveal">
 				<div class="intro__image-wrap">
 					<div class="img-zoom">
-						<img src="<?php echo esc_url( $intro['url'] ); ?>" alt="<?php echo esc_attr( $intro['alt'] ); ?>" loading="lazy" />
+						<?php if ( ! empty( $intro['id'] ) ) : ?>
+			<?php echo wp_get_attachment_image( $intro['id'], 'trimurti-wide', false, array( 'alt' => $intro['alt'], 'loading' => 'lazy', 'sizes' => '(min-width: 1024px) 50vw, 100vw' ) ); ?>
+		<?php else : ?>
+			<img src="<?php echo esc_url( $intro['url'] ); ?>" alt="<?php echo esc_attr( $intro['alt'] ); ?>" loading="lazy" />
+		<?php endif; ?>
 					</div>
 					<div class="intro__decor-1"></div>
 					<div class="intro__decor-2"></div>

@@ -25,7 +25,7 @@ $posts = $blog_query->posts;
 				<?php endif; ?>
 			</div>
 			<div class="reveal" style="transition-delay:100ms;">
-				<a href="<?php echo esc_url( get_post_type_archive_link( 'post' ) ? get_post_type_archive_link( 'post' ) : home_url( '/blog/' ) ); ?>" class="section-link">
+				<a href="<?php echo esc_url( trimurti_posts_page_url() ); ?>" class="section-link">
 					<?php esc_html_e( 'View All Articles', 'trimurti' ); ?>
 					<?php trimurti_icon( 'arrow-right', 'btn-icon' ); ?>
 				</a>

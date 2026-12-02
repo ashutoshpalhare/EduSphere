@@ -49,27 +49,42 @@ $socials = array(
 					<div class="footer-links">
 						<h3 class="footer-col-title"><?php esc_html_e( 'Quick Links', 'trimurti' ); ?></h3>
 						<ul class="footer-links-grid">
-							<?php if ( has_nav_menu( 'primary' ) ) : ?>
-								<?php
-								$menu_items = wp_get_nav_menu_items( get_nav_menu_locations()['primary'] );
-								if ( $menu_items ) {
-									foreach ( $menu_items as $item ) {
-										printf( '<li><a class="footer-link" href="%s">%s</a></li>', esc_url( $item->url ), esc_html( $item->title ) );
-									}
+							<?php
+							$menu_locations = get_nav_menu_locations();
+							$footer_menu_id = ! empty( $menu_locations['footer'] )
+								? $menu_locations['footer']
+								: ( ! empty( $menu_locations['primary'] ) ? $menu_locations['primary'] : 0 );
+							$footer_menu_items = $footer_menu_id ? wp_get_nav_menu_items( $footer_menu_id ) : false;
+
+							if ( $footer_menu_items ) {
+								foreach ( $footer_menu_items as $item ) {
+									printf(
+										'<li><a class="footer-link" href="%s">%s</a></li>',
+										esc_url( $item->url ),
+										esc_html( $item->title )
+									);
 								}
-								?>
-							<?php else : ?>
-								<?php
+							} else {
 								$defaults = array(
-									array( 'Home', '#home' ), array( 'About Us', '#about' ), array( 'Academics', '#academics' ),
-									array( 'Military Training', '#military-training' ), array( 'Facilities', '#facilities' ),
-									array( 'Sports', '#sports' ), array( 'Gallery', '#gallery' ), array( 'Blogs', '#blog' ), array( 'Contact', '#contact' ),
+									array( 'Home', home_url( '/' ) ),
+									array( 'About Us', home_url( '/about-us/' ) ),
+									array( 'Academics', home_url( '/academics/' ) ),
+									array( 'Military Training', home_url( '/academics/' ) ),
+									array( 'Facilities', home_url( '/facilities/' ) ),
+									array( 'Sports', home_url( '/sports/' ) ),
+									array( 'Gallery', home_url( '/gallery/' ) ),
+									array( 'Blogs', home_url( '/blogs/' ) ),
+									array( 'Contact', home_url( '/contact-us/' ) ),
 								);
 								foreach ( $defaults as $link ) {
-									printf( '<li><a class="footer-link" href="%s">%s</a></li>', esc_url( $link[1] ), esc_html( $link[0] ) );
+									printf(
+										'<li><a class="footer-link" href="%s">%s</a></li>',
+										esc_url( $link[1] ),
+										esc_html( $link[0] )
+									);
 								}
-								?>
-							<?php endif; ?>
+							}
+							?>
 						</ul>
 					</div>
 

@@ -111,7 +111,7 @@ foreach ( $gallery_query->posts as $item ) {
 	<button type="button" class="lightbox__next" aria-label="<?php esc_attr_e( 'Next image', 'trimurti' ); ?>"><?php trimurti_icon( 'chevron-right' ); ?></button>
 	<div class="lightbox__body">
 		<img class="lightbox__image" src="" alt="" />
-		<div class="lightbox__caption">
+		<div class="lightbox__caption" aria-live="polite" aria-atomic="true">
 			<p class="cat"></p>
 			<p class="title"></p>
 		</div>

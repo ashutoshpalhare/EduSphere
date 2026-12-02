@@ -54,7 +54,7 @@ $faqs = $faq_query->posts;
 									aria-labelledby="trimurti-faq-question-<?php echo esc_attr( $faq->ID ); ?>"
 									aria-hidden="<?php echo 0 === $i ? 'false' : 'true'; ?>"
 								>
-									<p><?php echo wp_kses_post( $faq->post_content ); ?></p>
+									<div class="faq-answer__content"><?php echo apply_filters( 'the_content', $faq->post_content ); ?></div>
 								</div>
 							</div>
 						<?php endforeach; ?>

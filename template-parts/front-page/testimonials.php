@@ -78,6 +78,8 @@ $testimonials = $testimonials_query->posts;
 						<?php endforeach; ?>
 					</div>
 					<button type="button" class="testimonial-arrow testimonial-arrow--next" aria-label="<?php esc_attr_e( 'Next testimonial', 'trimurti' ); ?>"><?php trimurti_icon( 'chevron-right' ); ?></button>
+					<button type="button" class="testimonial-autoplay-toggle" aria-pressed="false"><?php esc_html_e( 'Pause autoplay', 'trimurti' ); ?></button>
+					<span class="screen-reader-text testimonial-announcement" aria-live="polite" aria-atomic="true"></span>
 				</div>
 			</div>
 		<?php else : ?>

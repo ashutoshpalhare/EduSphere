@@ -226,6 +226,9 @@
     var active = 0;
     var timer = null;
     var paused = false;
+    var userPaused = false;
+    var autoplayToggle = section.querySelector('.testimonial-autoplay-toggle');
+    var announcement = section.querySelector('.testimonial-announcement');
 
     function render() {
       slides.forEach(function (slide, i) {
@@ -246,18 +249,27 @@
       }
     }
 
-    function go(delta) {
+    function announceActiveSlide() {
+      if (!announcement) return;
+      var name = slides[active].querySelector('.testimonial-name');
+      announcement.textContent = 'Testimonial ' + (active + 1) + ' of ' + slides.length +
+        (name ? ': ' + name.textContent.trim() : '');
+    }
+
+    function go(delta, announce) {
       active = (active + delta + slides.length) % slides.length;
       render();
+      if (announce) announceActiveSlide();
     }
 
     function goTo(index) {
       active = index;
       render();
+      announceActiveSlide();
     }
 
-    if (prevBtn) prevBtn.addEventListener('click', function () { go(-1); });
-    if (nextBtn) nextBtn.addEventListener('click', function () { go(1); });
+    if (prevBtn) prevBtn.addEventListener('click', function () { go(-1, true); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { go(1, true); });
     if (dotsWrap) {
       dotsWrap.querySelectorAll('.testimonial-dot').forEach(function (dot, i) {
         dot.addEventListener('click', function () { goTo(i); });
@@ -267,7 +279,7 @@
     function startAutoplay() {
       if (prefersReducedMotion || slides.length < 2) return;
       timer = setInterval(function () {
-        if (!paused) go(1);
+        if (!paused && !userPaused) go(1, false);
       }, 7000);
     }
 
@@ -275,6 +287,14 @@
       paused = section.matches(':hover') ||
         section.contains(document.activeElement) ||
         document.hidden;
+    }
+
+    if (autoplayToggle) {
+      autoplayToggle.addEventListener('click', function () {
+        userPaused = !userPaused;
+        autoplayToggle.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
+        autoplayToggle.textContent = userPaused ? 'Resume autoplay' : 'Pause autoplay';
+      });
     }
 
     section.addEventListener('mouseenter', updatePausedState);

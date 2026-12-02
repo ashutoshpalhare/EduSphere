@@ -21,14 +21,20 @@
 	<div class="container-8xl">
 		<div class="site-header__inner">
 
-			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="site-logo" aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?> home">
-				<?php if ( has_custom_logo() ) : ?>
-					<span class="site-logo__icon"><?php the_custom_logo(); ?></span>
-				<?php else : ?>
-					<span class="site-logo__icon"><?php trimurti_icon( 'shield' ); ?></span>
-				<?php endif; ?>
-				<span class="site-logo__text"><?php bloginfo( 'name' ); ?></span>
-			</a>
+			<div class="site-logo">
+				<span class="site-logo__icon">
+					<?php if ( has_custom_logo() ) : ?>
+						<?php the_custom_logo(); ?>
+					<?php else : ?>
+						<a href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?> home">
+							<?php trimurti_icon( 'shield' ); ?>
+						</a>
+					<?php endif; ?>
+				</span>
+				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="site-logo__text">
+					<?php bloginfo( 'name' ); ?>
+				</a>
+			</div>
 
 			<nav class="primary-nav" aria-label="<?php esc_attr_e( 'Primary', 'trimurti' ); ?>">
 				<?php trimurti_primary_nav( 'primary-nav' ); ?>

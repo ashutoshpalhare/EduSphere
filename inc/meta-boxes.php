@@ -154,11 +154,12 @@ function trimurti_get_gallery_image_ids( $post_id ) {
 	$ids = get_post_meta( $post_id, '_trimurti_gallery_images', true );
 
 	if ( is_array( $ids ) && ! empty( $ids ) ) {
-		return array_values( array_filter( array_map( 'absint', $ids ) ) );
+		$ids = array_values( array_unique( array_filter( array_map( 'absint', $ids ) ) ) );
+		return array_values( array_filter( $ids, 'wp_attachment_is_image' ) );
 	}
 
 	$thumb_id = get_post_thumbnail_id( $post_id );
-	return $thumb_id ? array( (int) $thumb_id ) : array();
+	return ( $thumb_id && wp_attachment_is_image( $thumb_id ) ) ? array( (int) $thumb_id ) : array();
 }
 
 function trimurti_render_gallery_meta_box( $post ) {
@@ -216,6 +217,7 @@ function trimurti_save_gallery_meta( $post_id ) {
 		$raw = sanitize_text_field( wp_unslash( $_POST['trimurti_gallery_images_ids'] ) );
 		$ids = array_filter( array_map( 'absint', explode( ',', $raw ) ) );
 		$ids = array_values( array_unique( $ids ) );
+		$ids = array_values( array_filter( $ids, 'wp_attachment_is_image' ) );
 		update_post_meta( $post_id, '_trimurti_gallery_images', $ids );
 	}
 }

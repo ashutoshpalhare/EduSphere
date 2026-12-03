@@ -144,3 +144,9 @@ be set there.
   states throughout for accessibility.
 
 Enjoy the site!
+### Automated validation and SEO compatibility
+
+- GitHub Actions runs PHP syntax checks for every theme PHP file on PHP 7.4 and PHP 8.3 for pushes to `main` / `fix/**` branches and pull requests.
+- The theme keeps WordPress core's document-title and canonical behavior. It intentionally does not print its own Open Graph, Twitter Card, canonical, or JSON-LD metadata: use one SEO plugin (or the site's existing SEO provider) as the single metadata owner to avoid duplicate tags and conflicting structured data.
+- Before release, verify the active SEO plugin's page titles, descriptions, canonical URLs, social previews, schema output, XML sitemap, and robots directives on staging. These depend on the site's WordPress settings and installed plugins, so they cannot be certified from theme source alone.
+- PHP lint is a syntax check, not a substitute for running the theme against the site's actual WordPress, PHP, Elementor, and plugin versions.
